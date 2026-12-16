@@ -1,0 +1,4 @@
+mode,transactions,mean_tx_latency_ms,p50_tx_latency_ms,p95_tx_latency_ms,mean_total_crypto_ms,mean_keygen_ms,mean_encaps_or_agree_ms,mean_decaps_or_agree_ms,mean_agility_guard_ms,public_key_bytes,handshake_payload_bytes,aead_payload_bytes,total_comm_bytes,comm_bytes_ratio_vs_classical
+CLASSICAL,30,18.2785,13.9582,33.9278,0.4624,0.1108,0.2039,0.1007,0.3651,32,32,117,181,1.0
+HYBRID,30,62.8832,61.1831,88.4201,37.3732,9.0021,13.0013,15.2608,0.3555,1216,1120,117,2453,13.55
+PQC,30,27.2632,26.9314,30.7005,13.7284,3.3657,4.4316,5.8744,0.2499,1184,1088,117,2389,13.2

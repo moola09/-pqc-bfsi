@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BFSI PQC Crypto-Agility Security Testbed</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 28px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .badge.CLASSICAL { border-color: var(--amber); color: #fcd34d; }
+    .badge.HYBRID { border-color: var(--accent); color: #7dd3fc; }
+    .badge.PQC { border-color: var(--green); color: #86efac; }
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #273549; border-color: var(--accent); }
+    .btn-primary { background: #0284c7; border-color: #0ea5e9; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger { background: #7f1d1d; border-color: #ef4444; }
+    .btn-danger:hover { background: #991b1b; }
+    .btn-warn { background: #78350f; border-color: #f59e0b; }
+    .btn-warn:hover { background: #92400e; }
+    .btn-good { background: #14532d; border-color: #22c55e; }
+    .btn-good:hover { background: #166534; }
+    main {
+      max-width: 1280px;
+      margin: 22px auto;
+      padding: 0 22px 40px;
+      display: grid;
+      gap: 18px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 0.78rem; color: var(--muted); }
+    .kpi .value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 4px; }
+    input, select {
+      background: #0f172a;
+      color: var(--text);
+      color-scheme: dark;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      width: 100%;
+    }
+    select option {
+      background: #0f172a;
+      color: #f1f5f9;
+    }
+    .field { flex: 1; min-width: 130px; }
+    pre {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.79rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 230px;
+      margin: 10px 0 0;
+      color: #cbd5e1;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .pill-ok { background: rgba(34,197,94,0.18); color: #86efac; }
+    .pill-warn { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .pill-bad { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .bar-wrap { background: #0f172a; border-radius: 6px; height: 10px; width: 100%; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BFSI PQC Crypto-Agility &amp; Transition Security Testbed</h1>
+      <p>Experimental security framework for X25519 &rarr; Hybrid (X25519 + ML-KEM-768) &rarr; ML-KEM-768 migration</p>
+    </div>
+    <div class="header-actions">
+      <span id="policyBadge" class="badge CLASSICAL">Loading policy...</span>
+      <button class="btn" onclick="refreshAll()">Refresh</button>
+      <a class="btn btn-primary" href="/docs" target="_blank">Swagger API Docs</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top KPIs from Evaluation Report -->
+    <div class="grid-4">
+      <div class="kpi">
+        <div class="label">Guarded Attack Detection Rate</div>
+        <div class="value" id="kpiDetection">--</div>
+        <div class="sub" id="kpiDetectionSub">Baseline vs Guarded</div>
+      </div>
+      <div class="kpi">
+        <div class="label">False Positives (incl. Legit Fallback)</div>
+        <div class="value" id="kpiFpr">--</div>
+        <div class="sub" id="kpiFprSub">Benign &amp; authorized tickets</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Attack Success Rate (ASR)</div>
+        <div class="value" id="kpiAsr">--</div>
+        <div class="sub" id="kpiAsrSub">Unguarded vs Guarded</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Active Policy Version</div>
+        <div class="value" id="kpiVersion">--</div>
+        <div class="sub" id="kpiStage">--</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Crypto-Agility Engine Controls -->
+      <section class="card">
+        <h2>
+          <span>1. Crypto-Agility Engine</span>
+          <span class="pill pill-ok" id="signedStatus">Ed25519 Signed</span>
+        </h2>
+        <div class="row">
+          <button class="btn" onclick="transitionMode('CLASSICAL')">Transition: CLASSICAL</button>
+          <button class="btn btn-primary" onclick="transitionMode('HYBRID')">Transition: HYBRID</button>
+          <button class="btn btn-good" onclick="transitionMode('PQC')">Transition: PQC</button>
+          <button class="btn btn-warn" onclick="issueTicket()">Issue Fallback Ticket</button>
+        </div>
+        <pre id="agilityOutput">Click a transition action or issue a signed fallback ticket...</pre>
+      </section>
+
+      <!-- Live Transfer & Adversarial Attack Lab -->
+      <section class="card">
+        <h2>
+          <span>2. Transaction &amp; Adversarial Lab</span>
+          <button class="btn" onclick="seedDemoAccounts()">Seed Demo Accounts</button>
+        </h2>
+        <div class="row">
+          <div class="field">
+            <label for="senderSelect">Sender Account</label>
+            <select id="senderSelect"></select>
+          </div>
+          <div class="field">
+            <label for="receiverSelect">Receiver Account</label>
+            <select id="receiverSelect"></select>
+          </div>
+          <div class="field" style="max-width: 110px;">
+            <label for="txAmount">Amount</label>
+            <input id="txAmount" type="number" value="100" min="1" />
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn btn-good" onclick="sendNormalTx()">Send Normal Tx</button>
+          <button class="btn btn-warn" onclick="sendLegitFallback()">Legitimate Fallback Tx</button>
+          <button class="btn btn-danger" onclick="sendAttack('downgrade')">Attack: Downgrade</button>
+          <button class="btn btn-danger" onclick="sendAttack('rollback')">Attack: Rollback</button>
+          <button class="btn btn-danger" onclick="sendAttack('bypass')">Attack: Policy Bypass</button>
+          <button class="btn btn-danger" onclick="sendAttack('tamper')">Attack: Config Tamper</button>
+        </div>
+        <pre id="txOutput">Select accounts (or click Seed Demo Accounts) and execute a transaction or attack...</pre>
+      </section>
+    </div>
+
+    <!-- Performance & Communication Overhead Table -->
+    <section class="card">
+      <h2>
+        <span>3. Mode Overhead &amp; Live Attack Suite Benchmark</span>
+        <button class="btn btn-primary" onclick="runLiveSuite()">Run Attack Simulation Suite</button>
+      </h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Suite</th>
+            <th>Mean Latency (ms)</th>
+            <th>p95 Latency (ms)</th>
+            <th>Crypto Time (ms)</th>
+            <th>Guard Time (ms)</th>
+            <th>Payload Size (bytes)</th>
+            <th>Overhead vs Classical</th>
+          </tr>
+        </thead>
+        <tbody id="perfTableBody">
+          <tr><td colspan="8" style="color:var(--muted)">Loading benchmark metrics...</td></tr>
+        </tbody>
+      </table>
+      <div id="overheadCharts" class="grid-2" style="margin-top:16px;"></div>
+      <pre id="suiteOutput" style="display:none;"></pre>
+    </section>
+
+    <div class="grid-2">
+      <!-- Security Alerts -->
+      <section class="card">
+        <h2><span>4. Security Guard Alerts</span><span id="alertCount" class="pill pill-ok">0</span></h2>
+        <div style="max-height:260px; overflow:auto;">
+          <table>
+            <thead>
+              <tr><th>Event</th><th>Outcome</th><th>Mode</th><th>Reason</th></tr>
+            </thead>
+            <tbody id="alertsBody">
+              <tr><td colspan="4" style="color:var(--muted)">No security events yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Recent Accounts -->
+      <section class="card">
+        <h2><span>5. Simulated Bank Accounts</span><span id="acctCount" class="pill pill-ok">0</span></h2>
+        <div style="max-height:260px; overflow:auto;">
+          <table>
+            <thead>
+              <tr><th>Account Number</th><th>Customer ID</th><th>Balance</th></tr>
+            </thead>
+            <tbody id="accountsBody">
+              <tr><td colspan="3" style="color:var(--muted)">No accounts yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Policy Transition Hash-Chain History -->
+    <section class="card">
+      <h2><span>6. Signed Policy Transition Hash Chain</span><span id="historyCount" class="pill pill-ok">0</span></h2>
+      <div style="max-height:220px; overflow:auto;">
+        <table>
+          <thead>
+            <tr><th>Version</th><th>Active Mode</th><th>Stage</th><th>Actor</th><th>Reason</th><th>Prev Policy Hash</th></tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="6" style="color:var(--muted)">Loading transition history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentPolicy = null;
+    let lastIssuedTicket = null;
+
+    async function api(path, options = {}) {
+      const res = await fetch(path, {
+        headers: { "Content-Type": "application/json" },
+        ...options,
+      });
+      const data = await res.json();
+      return { status: res.status, data };
+    }
+
+    async function loadPolicy() {
+      const { data } = await api("/agility/policy");
+      currentPolicy = data;
+      const badge = document.getElementById("policyBadge");
+      badge.className = `badge ${data.active_mode}`;
+      badge.textContent = `${data.active_mode} | v${data.policy_version} | ${data.migration_stage}`;
+      document.getElementById("kpiVersion").textContent = `v${data.policy_version} (${data.active_mode})`;
+      document.getElementById("kpiStage").textContent = data.migration_stage;
+    }
+
+    async function loadEvaluation() {
+      const res = await api("/evaluation/report");
+      if (res.status !== 200) return;
+      const sec = res.data.security_evaluation;
+      const base = sec.unguarded_baseline;
+      const guard = sec.guarded_crypto_agility_framework;
+
+      document.getElementById("kpiDetection").textContent = `${(guard.attack_detection_rate * 100).toFixed(1)}%`;
+      document.getElementById("kpiDetectionSub").textContent =
+        `Baseline: ${(base.attack_detection_rate * 100).toFixed(1)}% | ${guard.true_positives}/${guard.total_attacks} detected`;
+
+      document.getElementById("kpiFpr").textContent = `${guard.false_positives} (${(guard.false_positive_rate * 100).toFixed(1)}%)`;
+      document.getElementById("kpiFprSub").textContent = `${guard.total_benign} benign & legit fallback cases`;
+
+      document.getElementById("kpiAsr").textContent = `${(guard.attack_success_rate * 100).toFixed(1)}%`;
+      document.getElementById("kpiAsrSub").textContent =
+        `Unguarded baseline ASR: ${(base.attack_success_rate * 100).toFixed(1)}%`;
+
+      const perf = res.data.performance_evaluation;
+      const suites = {
+        CLASSICAL: "X25519 + AES-256-GCM",
+        HYBRID: "X25519 + ML-KEM-768 + AES-256-GCM",
+        PQC: "ML-KEM-768 + AES-256-GCM"
+      };
+      const tbody = document.getElementById("perfTableBody");
+      tbody.innerHTML = ["CLASSICAL", "HYBRID", "PQC"].map(mode => {
+        const m = perf[mode];
+        return `<tr>
+          <td><span class="badge ${mode}">${mode}</span></td>
+          <td>${suites[mode]}</td>
+          <td>${m.transaction_latency_ms.mean.toFixed(3)}</td>
+          <td>${m.transaction_latency_ms.p95.toFixed(3)}</td>
+          <td>${m.computational_overhead_ms.mean_total_crypto_ms.toFixed(3)}</td>
+          <td>${m.computational_overhead_ms.mean_agility_guard_ms.toFixed(3)}</td>
+          <td>${m.communication_overhead_bytes.total_comm_bytes}</td>
+          <td>${m.relative_to_classical.comm_bytes_ratio}x</td>
+        </tr>`;
+      }).join("");
+
+      const maxLat = Math.max(...["CLASSICAL", "HYBRID", "PQC"].map(m => perf[m].transaction_latency_ms.mean), 1);
+      const maxBytes = Math.max(...["CLASSICAL", "HYBRID", "PQC"].map(m => perf[m].communication_overhead_bytes.total_comm_bytes), 1);
+      const colors = { CLASSICAL: "#f59e0b", HYBRID: "#38bdf8", PQC: "#22c55e" };
+      document.getElementById("overheadCharts").innerHTML = `
+        <div class="kpi">
+          <div class="label" style="margin-bottom:8px;">Transaction Latency Comparison (Mean ms)</div>
+          ${["CLASSICAL", "HYBRID", "PQC"].map(mode => {
+            const val = perf[mode].transaction_latency_ms.mean;
+            const pct = Math.max(4, Math.round((val / maxLat) * 100));
+            return `<div style="margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+                <span>${mode}</span><span>${val.toFixed(3)} ms</span>
+              </div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${colors[mode]};"></div></div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="kpi">
+          <div class="label" style="margin-bottom:8px;">Communication Payload Overhead (Bytes)</div>
+          ${["CLASSICAL", "HYBRID", "PQC"].map(mode => {
+            const val = perf[mode].communication_overhead_bytes.total_comm_bytes;
+            const pct = Math.max(4, Math.round((val / maxBytes) * 100));
+            return `<div style="margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:3px;">
+                <span>${mode}</span><span>${val} B (${perf[mode].relative_to_classical.comm_bytes_ratio}x)</span>
+              </div>
+              <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%;background:${colors[mode]};"></div></div>
+            </div>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    async function loadAccounts() {
+      const { data } = await api("/accounts");
+      document.getElementById("acctCount").textContent = data.length;
+      const tbody = document.getElementById("accountsBody");
+      const sSel = document.getElementById("senderSelect");
+      const rSel = document.getElementById("receiverSelect");
+
+      if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="color:var(--muted)">No accounts yet. Click Seed Demo Accounts.</td></tr>`;
+        sSel.innerHTML = "";
+        rSel.innerHTML = "";
+        return;
+      }
+
+      tbody.innerHTML = data.slice(0, 12).map(a =>
+        `<tr><td>${a.account_number}</td><td>#${a.customer_id}</td><td>$${a.balance.toFixed(2)}</td></tr>`
+      ).join("");
+
+      const prevS = sSel.value;
+      const prevR = rSel.value;
+      sSel.innerHTML = data.map(a => `<option value="${a.account_number}">${a.account_number} ($${a.balance.toFixed(0)})</option>`).join("");
+      rSel.innerHTML = sSel.innerHTML;
+      if (prevS) sSel.value = prevS;
+      if (prevR) rSel.value = prevR;
+      else if (data.length > 1) rSel.selectedIndex = 1;
+    }
+
+    async function loadAlerts() {
+      const { data } = await api("/security/alerts");
+      document.getElementById("alertCount").textContent = data.length;
+      const tbody = document.getElementById("alertsBody");
+      if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:var(--muted)">No security events yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = data.slice().reverse().slice(0, 15).map(a => {
+        const cls = a.blocked ? "pill-bad" : "pill-warn";
+        const outcome = a.blocked ? "BLOCKED" : "ALLOWED";
+        return `<tr>
+          <td><span class="pill ${cls}">${a.event_type}</span></td>
+          <td>${outcome}</td>
+          <td>${a.requested_mode || a.active_mode}</td>
+          <td>${a.reason}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function transitionMode(targetMode) {
+      const res = await api("/agility/transition", {
+        method: "POST",
+        body: JSON.stringify({ target_mode: targetMode, reason: `Dashboard transition to ${targetMode}` }),
+      });
+      document.getElementById("agilityOutput").textContent = JSON.stringify(res, null, 2);
+      await refreshAll();
+    }
+
+    async function issueTicket() {
+      const target = currentPolicy?.active_mode === "PQC" ? "HYBRID" : "CLASSICAL";
+      const res = await api("/agility/fallback-ticket", {
+        method: "POST",
+        body: JSON.stringify({
+          target_mode: target,
+          reason_code: "PARTNER_GATEWAY_COMPAT",
+          client_id: "dashboard-partner-gw",
+          max_uses: 1,
+        }),
+      });
+      if (res.status === 200) lastIssuedTicket = res.data;
+      document.getElementById("agilityOutput").textContent = JSON.stringify(res, null, 2);
+    }
+
+    async function seedDemoAccounts() {
+      const tag = Math.random().toString(16).slice(2, 7).toUpperCase();
+      const c1 = await api("/customers", { method: "POST", body: JSON.stringify({ name: `Alice-${tag}`, email: `alice.${tag}@ui.test` }) });
+      const c2 = await api("/customers", { method: "POST", body: JSON.stringify({ name: `Bob-${tag}`, email: `bob.${tag}@ui.test` }) });
+      await api("/accounts", { method: "POST", body: JSON.stringify({ customer_id: c1.data.id, account_number: `UI-A-${tag}`, initial_balance: 5000 }) });
+      await api("/accounts", { method: "POST", body: JSON.stringify({ customer_id: c2.data.id, account_number: `UI-B-${tag}`, initial_balance: 1000 }) });
+      await refreshAll();
+    }
+
+    function getTxPair() {
+      return {
+        sender: document.getElementById("senderSelect").value,
+        receiver: document.getElementById("receiverSelect").value,
+        amount: parseFloat(document.getElementById("txAmount").value || "100"),
+      };
+    }
+
+    async function sendNormalTx() {
+      const { sender, receiver, amount } = getTxPair();
+      const res = await api("/transactions/secure-transfer", {
+        method: "POST",
+        body: JSON.stringify({
+          sender_account_number: sender,
+          receiver_account_number: receiver,
+          amount,
+          requested_mode: currentPolicy?.active_mode,
+          policy_version: currentPolicy?.policy_version,
+        }),
+      });
+      document.getElementById("txOutput").textContent = JSON.stringify(res, null, 2);
+      await refreshAll();
+    }
+
+    async function sendLegitFallback() {
+      if (!lastIssuedTicket) await issueTicket();
+      const { sender, receiver, amount } = getTxPair();
+      const res = await api("/transactions/secure-transfer", {
+        method: "POST",
+        body: JSON.stringify({
+          sender_account_number: sender,
+          receiver_account_number: receiver,
+          amount,
+          requested_mode: lastIssuedTicket.target_mode,
+          policy_version: currentPolicy?.policy_version,
+          fallback_ticket: lastIssuedTicket,
+        }),
+      });
+      lastIssuedTicket = null;
+      document.getElementById("txOutput").textContent = JSON.stringify(res, null, 2);
+      await refreshAll();
+    }
+
+    async function sendAttack(kind) {
+      const { sender, receiver, amount } = getTxPair();
+      let payload = {
+        sender_account_number: sender,
+        receiver_account_number: receiver,
+        amount,
+        policy_version: currentPolicy?.policy_version,
+      };
+      if (kind === "downgrade") {
+        if (currentPolicy?.active_mode === "CLASSICAL") {
+          await transitionMode("HYBRID");
+          payload.policy_version = currentPolicy?.policy_version;
+        }
+        payload.requested_mode = "CLASSICAL";
+      } else if (kind === "rollback") {
+        payload.requested_mode = currentPolicy?.active_mode || "PQC";
+        payload.policy_version = 0;
+      } else if (kind === "bypass") {
+        payload.requested_mode = "PLAINTEXT";
+      } else if (kind === "tamper") {
+        payload.requested_mode = currentPolicy?.active_mode || "HYBRID";
+        payload.simulated_tamper = { strip_pqc: true };
+      }
+      const res = await api("/transactions/secure-transfer", {
+        method: "POST",
+        body: JSON.stringify(payload),
+      });
+      document.getElementById("txOutput").textContent = JSON.stringify(res, null, 2);
+      await refreshAll();
+    }
+
+    async function runLiveSuite() {
+      const res = await api("/attacks/run-suite?repetitions=1", { method: "POST" });
+      const box = document.getElementById("suiteOutput");
+      box.style.display = "block";
+      box.textContent = JSON.stringify({
+        baseline_metrics: res.data.baseline_metrics,
+        guarded_metrics: res.data.guarded_metrics,
+      }, null, 2);
+    }
+
+    async function loadHistory() {
+      const { data } = await api("/agility/history");
+      document.getElementById("historyCount").textContent = data.length;
+      const tbody = document.getElementById("historyBody");
+      if (!data.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="color:var(--muted)">No policy history recorded.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = data.slice().reverse().map(h =>
+        `<tr>
+          <td>v${h.policy_version}</td>
+          <td><span class="badge ${h.active_mode}">${h.active_mode}</span></td>
+          <td>${h.migration_stage}</td>
+          <td>${h.updated_by}</td>
+          <td>${h.reason}</td>
+          <td style="font-family:monospace;font-size:0.75rem;">${h.prev_policy_hash.slice(0, 14)}...</td>
+        </tr>`
+      ).join("");
+    }
+
+    async function refreshAll() {
+      await Promise.all([loadPolicy(), loadEvaluation(), loadAccounts(), loadAlerts(), loadHistory()]);
+    }
+
+    refreshAll();
+  </script>
+</body>
+</html>

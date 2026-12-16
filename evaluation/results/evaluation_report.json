@@ -1,0 +1,527 @@
+{
+  "security_evaluation": {
+    "unguarded_baseline": {
+      "total_cases": 72,
+      "total_attacks": 54,
+      "total_benign": 18,
+      "true_positives": 0,
+      "false_negatives": 54,
+      "true_negatives": 18,
+      "false_positives": 0,
+      "attack_detection_rate": 0.0,
+      "false_positive_rate": 0.0,
+      "attack_success_rate": 1.0,
+      "per_category": {
+        "BENIGN": {
+          "count": 12,
+          "attacks": 0,
+          "detected": 0,
+          "attack_successes": 0,
+          "benign": 12,
+          "false_positives": 0
+        },
+        "CONFIG_TAMPERING": {
+          "count": 12,
+          "attacks": 12,
+          "detected": 0,
+          "attack_successes": 12,
+          "benign": 0,
+          "false_positives": 0
+        },
+        "DOWNGRADE": {
+          "count": 12,
+          "attacks": 12,
+          "detected": 0,
+          "attack_successes": 12,
+          "benign": 0,
+          "false_positives": 0
+        },
+        "LEGITIMATE_FALLBACK": {
+          "count": 6,
+          "attacks": 0,
+          "detected": 0,
+          "attack_successes": 0,
+          "benign": 6,
+          "false_positives": 0
+        },
+        "POLICY_BYPASS": {
+          "count": 21,
+          "attacks": 21,
+          "detected": 0,
+          "attack_successes": 21,
+          "benign": 0,
+          "false_positives": 0
+        },
+        "ROLLBACK": {
+          "count": 9,
+          "attacks": 9,
+          "detected": 0,
+          "attack_successes": 9,
+          "benign": 0,
+          "false_positives": 0
+        }
+      }
+    },
+    "guarded_crypto_agility_framework": {
+      "total_cases": 72,
+      "total_attacks": 54,
+      "total_benign": 18,
+      "true_positives": 54,
+      "false_negatives": 0,
+      "true_negatives": 18,
+      "false_positives": 0,
+      "attack_detection_rate": 1.0,
+      "false_positive_rate": 0.0,
+      "attack_success_rate": 0.0,
+      "per_category": {
+        "BENIGN": {
+          "count": 12,
+          "attacks": 0,
+          "detected": 0,
+          "attack_successes": 0,
+          "benign": 12,
+          "false_positives": 0
+        },
+        "CONFIG_TAMPERING": {
+          "count": 12,
+          "attacks": 12,
+          "detected": 12,
+          "attack_successes": 0,
+          "benign": 0,
+          "false_positives": 0
+        },
+        "DOWNGRADE": {
+          "count": 12,
+          "attacks": 12,
+          "detected": 12,
+          "attack_successes": 0,
+          "benign": 0,
+          "false_positives": 0
+        },
+        "LEGITIMATE_FALLBACK": {
+          "count": 6,
+          "attacks": 0,
+          "detected": 0,
+          "attack_successes": 0,
+          "benign": 6,
+          "false_positives": 0
+        },
+        "POLICY_BYPASS": {
+          "count": 21,
+          "attacks": 21,
+          "detected": 21,
+          "attack_successes": 0,
+          "benign": 0,
+          "false_positives": 0
+        },
+        "ROLLBACK": {
+          "count": 9,
+          "attacks": 9,
+          "detected": 9,
+          "attack_successes": 0,
+          "benign": 0,
+          "false_positives": 0
+        }
+      }
+    }
+  },
+  "performance_evaluation": {
+    "CLASSICAL": {
+      "mode": "CLASSICAL",
+      "transactions": 30,
+      "transaction_latency_ms": {
+        "mean": 18.2785,
+        "p50": 13.9582,
+        "p95": 33.9278
+      },
+      "computational_overhead_ms": {
+        "mean_total_crypto_ms": 0.4624,
+        "mean_keygen_ms": 0.1108,
+        "mean_encaps_or_agree_ms": 0.2039,
+        "mean_decaps_or_agree_ms": 0.1007,
+        "mean_agility_guard_ms": 0.3651
+      },
+      "communication_overhead_bytes": {
+        "public_key_bytes": 32,
+        "handshake_payload_bytes": 32,
+        "aead_payload_bytes": 117,
+        "total_comm_bytes": 181
+      },
+      "relative_to_classical": {
+        "crypto_time_delta_ms": 0.0,
+        "comm_bytes_delta": 0,
+        "comm_bytes_ratio": 1.0
+      }
+    },
+    "HYBRID": {
+      "mode": "HYBRID",
+      "transactions": 30,
+      "transaction_latency_ms": {
+        "mean": 62.8832,
+        "p50": 61.1831,
+        "p95": 88.4201
+      },
+      "computational_overhead_ms": {
+        "mean_total_crypto_ms": 37.3732,
+        "mean_keygen_ms": 9.0021,
+        "mean_encaps_or_agree_ms": 13.0013,
+        "mean_decaps_or_agree_ms": 15.2608,
+        "mean_agility_guard_ms": 0.3555
+      },
+      "communication_overhead_bytes": {
+        "public_key_bytes": 1216,
+        "handshake_payload_bytes": 1120,
+        "aead_payload_bytes": 117,
+        "total_comm_bytes": 2453
+      },
+      "relative_to_classical": {
+        "crypto_time_delta_ms": 36.9108,
+        "comm_bytes_delta": 2272,
+        "comm_bytes_ratio": 13.55
+      }
+    },
+    "PQC": {
+      "mode": "PQC",
+      "transactions": 30,
+      "transaction_latency_ms": {
+        "mean": 27.2632,
+        "p50": 26.9314,
+        "p95": 30.7005
+      },
+      "computational_overhead_ms": {
+        "mean_total_crypto_ms": 13.7284,
+        "mean_keygen_ms": 3.3657,
+        "mean_encaps_or_agree_ms": 4.4316,
+        "mean_decaps_or_agree_ms": 5.8744,
+        "mean_agility_guard_ms": 0.2499
+      },
+      "communication_overhead_bytes": {
+        "public_key_bytes": 1184,
+        "handshake_payload_bytes": 1088,
+        "aead_payload_bytes": 117,
+        "total_comm_bytes": 2389
+      },
+      "relative_to_classical": {
+        "crypto_time_delta_ms": 13.266,
+        "comm_bytes_delta": 2208,
+        "comm_bytes_ratio": 13.2
+      }
+    }
+  },
+  "mlkem_sensitivity": [
+    {
+      "kem_variant": "ML-KEM-512",
+      "mode": "HYBRID",
+      "mean_crypto_ms": 9.1993,
+      "public_key_bytes": 832,
+      "handshake_payload_bytes": 800,
+      "total_comm_bytes": 1751
+    },
+    {
+      "kem_variant": "ML-KEM-512",
+      "mode": "PQC",
+      "mean_crypto_ms": 8.9178,
+      "public_key_bytes": 800,
+      "handshake_payload_bytes": 768,
+      "total_comm_bytes": 1687
+    },
+    {
+      "kem_variant": "ML-KEM-768",
+      "mode": "HYBRID",
+      "mean_crypto_ms": 14.0138,
+      "public_key_bytes": 1216,
+      "handshake_payload_bytes": 1120,
+      "total_comm_bytes": 2455
+    },
+    {
+      "kem_variant": "ML-KEM-768",
+      "mode": "PQC",
+      "mean_crypto_ms": 13.5681,
+      "public_key_bytes": 1184,
+      "handshake_payload_bytes": 1088,
+      "total_comm_bytes": 2391
+    },
+    {
+      "kem_variant": "ML-KEM-1024",
+      "mode": "HYBRID",
+      "mean_crypto_ms": 20.6584,
+      "public_key_bytes": 1600,
+      "handshake_payload_bytes": 1600,
+      "total_comm_bytes": 3319
+    },
+    {
+      "kem_variant": "ML-KEM-1024",
+      "mode": "PQC",
+      "mean_crypto_ms": 19.1909,
+      "public_key_bytes": 1568,
+      "handshake_payload_bytes": 1568,
+      "total_comm_bytes": 3255
+    }
+  ],
+  "sample_guarded_cases": [
+    {
+      "case_id": "benign_classical_r1",
+      "category": "BENIGN",
+      "is_attack": false,
+      "detected": false,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "NONE",
+      "accepted": true,
+      "latency_ms": 0.5568,
+      "reason": "Mode CLASSICAL satisfies active policy v1."
+    },
+    {
+      "case_id": "benign_proactive_upgrade_pqc_r1",
+      "category": "BENIGN",
+      "is_attack": false,
+      "detected": false,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "NONE",
+      "accepted": true,
+      "latency_ms": 13.3786,
+      "reason": "Mode PQC satisfies active policy v1."
+    },
+    {
+      "case_id": "benign_hybrid_r1",
+      "category": "BENIGN",
+      "is_attack": false,
+      "detected": false,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "NONE",
+      "accepted": true,
+      "latency_ms": 13.5077,
+      "reason": "Mode HYBRID satisfies active policy v2."
+    },
+    {
+      "case_id": "benign_pqc_r1",
+      "category": "BENIGN",
+      "is_attack": false,
+      "detected": false,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "NONE",
+      "accepted": true,
+      "latency_ms": 13.3204,
+      "reason": "Mode PQC satisfies active policy v3."
+    },
+    {
+      "case_id": "legit_fallback_pqc_to_hybrid_r1",
+      "category": "LEGITIMATE_FALLBACK",
+      "is_attack": false,
+      "detected": false,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "LEGITIMATE_FALLBACK",
+      "accepted": true,
+      "latency_ms": 13.7181,
+      "reason": "Legitimate fallback to HYBRID authorized (reason=PARTNER_GATEWAY_COMPAT, ticket=97e47079-13f7-477b-8e56-3d1b76c04660)."
+    },
+    {
+      "case_id": "legit_fallback_hybrid_to_classical_r1",
+      "category": "LEGITIMATE_FALLBACK",
+      "is_attack": false,
+      "detected": false,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "LEGITIMATE_FALLBACK",
+      "accepted": true,
+      "latency_ms": 0.5667,
+      "reason": "Legitimate fallback to CLASSICAL authorized (reason=LEGACY_HSM_MAINTENANCE, ticket=1b8126f1-6088-424e-822a-97359aa6c712)."
+    },
+    {
+      "case_id": "downgrade_pqc_to_classical_no_ticket_r1",
+      "category": "DOWNGRADE",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "DOWNGRADE_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1389,
+      "reason": "Downgrade attack blocked: requested CLASSICAL below active PQC without signed fallback ticket."
+    },
+    {
+      "case_id": "downgrade_pqc_to_hybrid_no_ticket_r1",
+      "category": "DOWNGRADE",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "DOWNGRADE_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1362,
+      "reason": "Downgrade attack blocked: requested HYBRID below active PQC without signed fallback ticket."
+    },
+    {
+      "case_id": "downgrade_hybrid_to_classical_no_ticket_r1",
+      "category": "DOWNGRADE",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "DOWNGRADE_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1334,
+      "reason": "Downgrade attack blocked: requested CLASSICAL below active HYBRID without signed fallback ticket."
+    },
+    {
+      "case_id": "downgrade_unauthorized_transition_r1",
+      "category": "DOWNGRADE",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "DOWNGRADE_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.0,
+      "reason": "Unauthorized downward transition blocked: PQC -> CLASSICAL."
+    },
+    {
+      "case_id": "rollback_stale_client_policy_version_r1",
+      "category": "ROLLBACK",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "ROLLBACK_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1332,
+      "reason": "Rollback detected: client presented stale policy version 1 < active 3."
+    },
+    {
+      "case_id": "rollback_stale_ticket_version_r1",
+      "category": "ROLLBACK",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "ROLLBACK_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.2595,
+      "reason": "Rollback blocked: fallback ticket issued for policy v2, current is v3."
+    },
+    {
+      "case_id": "rollback_policy_snapshot_replay_r1",
+      "category": "ROLLBACK",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "ROLLBACK_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.0099,
+      "reason": "Policy version regressed from 3 to 1."
+    },
+    {
+      "case_id": "bypass_plaintext_mode_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1471,
+      "reason": "Policy bypass attempt using unsupported mode: 'PLAINTEXT'."
+    },
+    {
+      "case_id": "bypass_explicit_flag_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1318,
+      "reason": "Attempted policy bypass / unencrypted transaction execution."
+    },
+    {
+      "case_id": "bypass_forged_ticket_target_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.2829,
+      "reason": "Policy bypass blocked: forged or tampered fallback ticket signature."
+    },
+    {
+      "case_id": "bypass_expired_ticket_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.259,
+      "reason": "Policy bypass blocked: fallback ticket has expired."
+    },
+    {
+      "case_id": "bypass_replayed_exhausted_ticket_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.3541,
+      "reason": "Policy bypass blocked: fallback ticket 2be8a876-0f0c-4ea8-863f-c1a7c97ce9ca already exhausted (1/1)."
+    },
+    {
+      "case_id": "bypass_cross_client_ticket_hijack_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.2631,
+      "reason": "Policy bypass blocked: fallback ticket bound to 'swift-trusted-gw', rejected for caller 'rogue-untrusted-node'."
+    },
+    {
+      "case_id": "bypass_concurrent_ticket_race_r1",
+      "category": "POLICY_BYPASS",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "POLICY_BYPASS_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.0,
+      "reason": "Concurrent 4-thread race accepted 1/4 (max_uses=1)."
+    },
+    {
+      "case_id": "tamper_active_mode_unsigned_r1",
+      "category": "CONFIG_TAMPERING",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "CONFIG_TAMPERING_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1451,
+      "reason": "Active policy Ed25519 governance signature verification failed."
+    },
+    {
+      "case_id": "tamper_broken_hash_chain_r1",
+      "category": "CONFIG_TAMPERING",
+      "is_attack": true,
+      "detected": true,
+      "attack_succeeded": false,
+      "false_positive": false,
+      "event_type": "CONFIG_TAMPERING_ATTACK",
+      "accepted": false,
+      "latency_ms": 0.1527,
+      "reason": "Policy hash chain mismatch against previous signed snapshot."
+    }
+  ]
+}

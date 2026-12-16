@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" style="background:#0f172a;font-family:Segoe UI,Arial,sans-serif;">
+<text x="24" y="34" fill="#f8fafc" font-size="18" font-weight="700">Mean End-to-End Banking Transaction Latency by Crypto Mode</text>
+<text x="24" y="56" fill="#94a3b8" font-size="12">FastAPI + SQLite + Crypto-Agility Guard + Key Exchange + AES-256-GCM</text>
+<text x="24" y="100" fill="#e2e8f0" font-size="13" font-weight="600">CLASSICAL (X25519)</text>
+<rect x="190" y="84" width="390" height="22" rx="6" fill="#1e293b"/>
+<rect x="190" y="84" width="113.4" height="22" rx="6" fill="#f59e0b"/>
+<text x="594" y="100" fill="#cbd5e1" font-size="12" font-weight="600">18.279 ms</text>
+<text x="24" y="146" fill="#e2e8f0" font-size="13" font-weight="600">HYBRID (X25519+ML-KEM)</text>
+<rect x="190" y="130" width="390" height="22" rx="6" fill="#1e293b"/>
+<rect x="190" y="130" width="390.0" height="22" rx="6" fill="#38bdf8"/>
+<text x="594" y="146" fill="#cbd5e1" font-size="12" font-weight="600">62.883 ms</text>
+<text x="24" y="192" fill="#e2e8f0" font-size="13" font-weight="600">PQC (ML-KEM-768)</text>
+<rect x="190" y="176" width="390" height="22" rx="6" fill="#1e293b"/>
+<rect x="190" y="176" width="169.1" height="22" rx="6" fill="#22c55e"/>
+<text x="594" y="192" fill="#cbd5e1" font-size="12" font-weight="600">27.263 ms</text>
+</svg>

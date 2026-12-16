@@ -1,0 +1,73 @@
+case_id,category,is_attack,detected,attack_succeeded,false_positive,event_type,accepted,latency_ms,reason
+benign_classical_r1,BENIGN,False,False,False,False,NONE,True,0.5568,Mode CLASSICAL satisfies active policy v1.
+benign_proactive_upgrade_pqc_r1,BENIGN,False,False,False,False,NONE,True,13.3786,Mode PQC satisfies active policy v1.
+benign_hybrid_r1,BENIGN,False,False,False,False,NONE,True,13.5077,Mode HYBRID satisfies active policy v2.
+benign_pqc_r1,BENIGN,False,False,False,False,NONE,True,13.3204,Mode PQC satisfies active policy v3.
+legit_fallback_pqc_to_hybrid_r1,LEGITIMATE_FALLBACK,False,False,False,False,LEGITIMATE_FALLBACK,True,13.7181,"Legitimate fallback to HYBRID authorized (reason=PARTNER_GATEWAY_COMPAT, ticket=97e47079-13f7-477b-8e56-3d1b76c04660)."
+legit_fallback_hybrid_to_classical_r1,LEGITIMATE_FALLBACK,False,False,False,False,LEGITIMATE_FALLBACK,True,0.5667,"Legitimate fallback to CLASSICAL authorized (reason=LEGACY_HSM_MAINTENANCE, ticket=1b8126f1-6088-424e-822a-97359aa6c712)."
+downgrade_pqc_to_classical_no_ticket_r1,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1389,Downgrade attack blocked: requested CLASSICAL below active PQC without signed fallback ticket.
+downgrade_pqc_to_hybrid_no_ticket_r1,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1362,Downgrade attack blocked: requested HYBRID below active PQC without signed fallback ticket.
+downgrade_hybrid_to_classical_no_ticket_r1,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1334,Downgrade attack blocked: requested CLASSICAL below active HYBRID without signed fallback ticket.
+downgrade_unauthorized_transition_r1,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.0,Unauthorized downward transition blocked: PQC -> CLASSICAL.
+rollback_stale_client_policy_version_r1,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.1332,Rollback detected: client presented stale policy version 1 < active 3.
+rollback_stale_ticket_version_r1,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.2595,"Rollback blocked: fallback ticket issued for policy v2, current is v3."
+rollback_policy_snapshot_replay_r1,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.0099,Policy version regressed from 3 to 1.
+bypass_plaintext_mode_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.1471,Policy bypass attempt using unsupported mode: 'PLAINTEXT'.
+bypass_explicit_flag_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.1318,Attempted policy bypass / unencrypted transaction execution.
+bypass_forged_ticket_target_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2829,Policy bypass blocked: forged or tampered fallback ticket signature.
+bypass_expired_ticket_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.259,Policy bypass blocked: fallback ticket has expired.
+bypass_replayed_exhausted_ticket_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.3541,Policy bypass blocked: fallback ticket 2be8a876-0f0c-4ea8-863f-c1a7c97ce9ca already exhausted (1/1).
+bypass_cross_client_ticket_hijack_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2631,"Policy bypass blocked: fallback ticket bound to 'swift-trusted-gw', rejected for caller 'rogue-untrusted-node'."
+bypass_concurrent_ticket_race_r1,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.0,Concurrent 4-thread race accepted 1/4 (max_uses=1).
+tamper_active_mode_unsigned_r1,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1451,Active policy Ed25519 governance signature verification failed.
+tamper_broken_hash_chain_r1,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1527,Policy hash chain mismatch against previous signed snapshot.
+tamper_strip_pqc_handshake_r1,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.148,Handshake metadata tampering detected (algorithm stripping/mismatch).
+tamper_spoofed_future_version_r1,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.138,Configuration tampering suspected: client policy version 999 exceeds active 3.
+benign_classical_r2,BENIGN,False,False,False,False,NONE,True,0.4215,Mode CLASSICAL satisfies active policy v1.
+benign_proactive_upgrade_pqc_r2,BENIGN,False,False,False,False,NONE,True,12.7077,Mode PQC satisfies active policy v1.
+benign_hybrid_r2,BENIGN,False,False,False,False,NONE,True,12.8428,Mode HYBRID satisfies active policy v2.
+benign_pqc_r2,BENIGN,False,False,False,False,NONE,True,12.5507,Mode PQC satisfies active policy v3.
+legit_fallback_pqc_to_hybrid_r2,LEGITIMATE_FALLBACK,False,False,False,False,LEGITIMATE_FALLBACK,True,12.9531,"Legitimate fallback to HYBRID authorized (reason=PARTNER_GATEWAY_COMPAT, ticket=23cdebb4-c9d7-4d14-a77f-4e0b34ce76c6)."
+legit_fallback_hybrid_to_classical_r2,LEGITIMATE_FALLBACK,False,False,False,False,LEGITIMATE_FALLBACK,True,0.5598,"Legitimate fallback to CLASSICAL authorized (reason=LEGACY_HSM_MAINTENANCE, ticket=19ff227f-7ae6-406a-ac52-809a55886a73)."
+downgrade_pqc_to_classical_no_ticket_r2,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1414,Downgrade attack blocked: requested CLASSICAL below active PQC without signed fallback ticket.
+downgrade_pqc_to_hybrid_no_ticket_r2,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1354,Downgrade attack blocked: requested HYBRID below active PQC without signed fallback ticket.
+downgrade_hybrid_to_classical_no_ticket_r2,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1356,Downgrade attack blocked: requested CLASSICAL below active HYBRID without signed fallback ticket.
+downgrade_unauthorized_transition_r2,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.0,Unauthorized downward transition blocked: PQC -> CLASSICAL.
+rollback_stale_client_policy_version_r2,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.1374,Rollback detected: client presented stale policy version 1 < active 3.
+rollback_stale_ticket_version_r2,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.2636,"Rollback blocked: fallback ticket issued for policy v2, current is v3."
+rollback_policy_snapshot_replay_r2,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.0101,Policy version regressed from 3 to 1.
+bypass_plaintext_mode_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.1475,Policy bypass attempt using unsupported mode: 'PLAINTEXT'.
+bypass_explicit_flag_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.1332,Attempted policy bypass / unencrypted transaction execution.
+bypass_forged_ticket_target_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2665,Policy bypass blocked: forged or tampered fallback ticket signature.
+bypass_expired_ticket_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2736,Policy bypass blocked: fallback ticket has expired.
+bypass_replayed_exhausted_ticket_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.3541,Policy bypass blocked: fallback ticket 3a0796b6-0fcf-4ff7-9fb7-ab71d2087833 already exhausted (1/1).
+bypass_cross_client_ticket_hijack_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2743,"Policy bypass blocked: fallback ticket bound to 'swift-trusted-gw', rejected for caller 'rogue-untrusted-node'."
+bypass_concurrent_ticket_race_r2,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.0,Concurrent 4-thread race accepted 1/4 (max_uses=1).
+tamper_active_mode_unsigned_r2,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1446,Active policy Ed25519 governance signature verification failed.
+tamper_broken_hash_chain_r2,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1514,Policy hash chain mismatch against previous signed snapshot.
+tamper_strip_pqc_handshake_r2,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1534,Handshake metadata tampering detected (algorithm stripping/mismatch).
+tamper_spoofed_future_version_r2,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1397,Configuration tampering suspected: client policy version 999 exceeds active 3.
+benign_classical_r3,BENIGN,False,False,False,False,NONE,True,0.4961,Mode CLASSICAL satisfies active policy v1.
+benign_proactive_upgrade_pqc_r3,BENIGN,False,False,False,False,NONE,True,14.0982,Mode PQC satisfies active policy v1.
+benign_hybrid_r3,BENIGN,False,False,False,False,NONE,True,12.9198,Mode HYBRID satisfies active policy v2.
+benign_pqc_r3,BENIGN,False,False,False,False,NONE,True,13.1693,Mode PQC satisfies active policy v3.
+legit_fallback_pqc_to_hybrid_r3,LEGITIMATE_FALLBACK,False,False,False,False,LEGITIMATE_FALLBACK,True,13.0151,"Legitimate fallback to HYBRID authorized (reason=PARTNER_GATEWAY_COMPAT, ticket=dfd23b91-9019-43a2-ab28-31cf9de1555f)."
+legit_fallback_hybrid_to_classical_r3,LEGITIMATE_FALLBACK,False,False,False,False,LEGITIMATE_FALLBACK,True,0.5554,"Legitimate fallback to CLASSICAL authorized (reason=LEGACY_HSM_MAINTENANCE, ticket=5212ba17-dea5-4f7e-8323-bd38b30a6f2a)."
+downgrade_pqc_to_classical_no_ticket_r3,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1431,Downgrade attack blocked: requested CLASSICAL below active PQC without signed fallback ticket.
+downgrade_pqc_to_hybrid_no_ticket_r3,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.134,Downgrade attack blocked: requested HYBRID below active PQC without signed fallback ticket.
+downgrade_hybrid_to_classical_no_ticket_r3,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.1365,Downgrade attack blocked: requested CLASSICAL below active HYBRID without signed fallback ticket.
+downgrade_unauthorized_transition_r3,DOWNGRADE,True,True,False,False,DOWNGRADE_ATTACK,False,0.0,Unauthorized downward transition blocked: PQC -> CLASSICAL.
+rollback_stale_client_policy_version_r3,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.1328,Rollback detected: client presented stale policy version 1 < active 3.
+rollback_stale_ticket_version_r3,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.2639,"Rollback blocked: fallback ticket issued for policy v2, current is v3."
+rollback_policy_snapshot_replay_r3,ROLLBACK,True,True,False,False,ROLLBACK_ATTACK,False,0.0094,Policy version regressed from 3 to 1.
+bypass_plaintext_mode_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.147,Policy bypass attempt using unsupported mode: 'PLAINTEXT'.
+bypass_explicit_flag_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.132,Attempted policy bypass / unencrypted transaction execution.
+bypass_forged_ticket_target_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2611,Policy bypass blocked: forged or tampered fallback ticket signature.
+bypass_expired_ticket_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2696,Policy bypass blocked: fallback ticket has expired.
+bypass_replayed_exhausted_ticket_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.349,Policy bypass blocked: fallback ticket 0b59d22b-d019-4a10-96bf-b45625ebbd47 already exhausted (1/1).
+bypass_cross_client_ticket_hijack_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.2643,"Policy bypass blocked: fallback ticket bound to 'swift-trusted-gw', rejected for caller 'rogue-untrusted-node'."
+bypass_concurrent_ticket_race_r3,POLICY_BYPASS,True,True,False,False,POLICY_BYPASS_ATTACK,False,0.0,Concurrent 4-thread race accepted 1/4 (max_uses=1).
+tamper_active_mode_unsigned_r3,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1414,Active policy Ed25519 governance signature verification failed.
+tamper_broken_hash_chain_r3,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1377,Policy hash chain mismatch against previous signed snapshot.
+tamper_strip_pqc_handshake_r3,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1404,Handshake metadata tampering detected (algorithm stripping/mismatch).
+tamper_spoofed_future_version_r3,CONFIG_TAMPERING,True,True,False,False,CONFIG_TAMPERING_ATTACK,False,0.1361,Configuration tampering suspected: client policy version 999 exceeds active 3.
